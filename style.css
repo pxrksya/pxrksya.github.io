@@ -1,0 +1,196 @@
+/* Sunghoon Archive — homepage */
+:root {
+  --charcoal: #3A3A3A;
+  --blue-dark: #71889D;
+  --blue-mid: #8C9DAD;
+  --blue-light: #A6B5C2;
+  --ivory: #F4EFE7;
+  --text: #F5F5F5;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--charcoal);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 66px;
+  padding: 0 clamp(20px, 5vw, 72px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background: rgba(58, 58, 58, .96);
+  backdrop-filter: blur(10px);
+}
+
+.site-name {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.08rem;
+  letter-spacing: .025em;
+  white-space: nowrap;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2.4vw, 32px);
+}
+
+.navigation a {
+  color: #E8E8E8;
+  text-decoration: none;
+  font-size: .88rem;
+  transition: opacity .2s ease;
+}
+
+.navigation a:hover,
+.navigation a[aria-current="page"] { opacity: .68; }
+
+.nav-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.nav-toggle span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  margin: 5px 0;
+  background: var(--text);
+}
+
+.intro {
+  width: min(100% - 36px, 900px);
+  margin: clamp(28px, 5vw, 58px) auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.header-photo {
+  display: block;
+  width: 84%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 42%;
+  border-radius: 16px;
+  background: #59636D;
+}
+
+.signature {
+  display: block;
+  width: min(190px, 34vw);
+  max-height: 76px;
+  object-fit: contain;
+  margin-top: 20px;
+}
+
+.tagline {
+  margin: 14px 0 0;
+  color: var(--ivory);
+  font-size: clamp(.86rem, 1.7vw, 1rem);
+  letter-spacing: .015em;
+}
+
+.archive {
+  width: min(100% - 36px, 900px);
+  margin: clamp(54px, 8vw, 88px) auto 0;
+}
+
+.archive h1 {
+  margin: 0 0 26px;
+  text-align: center;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: .04em;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+}
+
+.menu-tile {
+  aspect-ratio: 1 / 1;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: clamp(.85rem, 1.45vw, 1.02rem);
+  line-height: 1.4;
+  background: var(--blue-dark);
+  transition: transform .28s ease, box-shadow .28s ease;
+  will-change: transform;
+}
+
+.menu-tile:nth-child(3n + 2) { background: var(--blue-mid); }
+.menu-tile:nth-child(3n) { background: var(--blue-light); }
+
+.menu-tile:hover,
+.menu-tile:focus-visible {
+  transform: scale(1.035);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .13);
+  outline: none;
+}
+
+.footer {
+  padding: 64px 20px 30px;
+  color: var(--ivory);
+  text-align: center;
+  font-size: .9rem;
+  letter-spacing: .025em;
+}
+
+@media (max-width: 700px) {
+  .topbar { min-height: 60px; }
+  .nav-toggle { display: block; }
+  .navigation {
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    display: none;
+    padding: 16px 22px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    background: var(--charcoal);
+    border-top: 1px solid rgba(255,255,255,.1);
+  }
+  .navigation.is-open { display: flex; }
+  .navigation a { font-size: .95rem; }
+  .header-photo { width: 100%; }
+  .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .menu-tile { font-size: .88rem; border-radius: 11px; }
+  .archive { margin-top: 54px; }
+  .footer { padding-top: 52px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
