@@ -1,0 +1,74 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3A3A3A">
+  <title>Music | Sunghoon Archive</title>
+  <link rel="stylesheet" href="music.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="site-name" href="../">Sunghoon Archive</a>
+
+    <a class="telegram-link"
+       href="https://t.me/hoon_hunjaluv"
+       target="_blank"
+       rel="noopener noreferrer">
+      @hoon_hunjaluv
+    </a>
+
+    <a class="back-home" href="../">Home</a>
+  </header>
+
+  <main class="music-page">
+    <h1>Music</h1>
+    <p class="subtitle">songs sunghoon wanted to share with us 𖹭</p>
+
+    <section class="music-player">
+      <div class="vinyl-area">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-center"></div>
+        </div>
+
+        <div class="player-controls">
+          <button id="shuffle" aria-label="Shuffle">⇄</button>
+          <button id="previous" aria-label="Previous">|◀</button>
+          <button id="play" aria-label="Play or pause">▶</button>
+          <button id="next" aria-label="Next">▶|</button>
+          <button id="repeat" aria-label="Repeat">↻</button>
+        </div>
+
+        <audio id="audio"></audio>
+      </div>
+
+      <div class="song-info">
+        <p class="eyebrow">NOW PLAYING</p>
+        <h2 id="song-title">Choose a song</h2>
+        <p id="song-artist">artist name</p>
+
+        <div class="note">
+          <h3>hoon's note 𖹭</h3>
+          <p id="song-note">A little space for sunghoon's thoughts about the song.</p>
+        </div>
+      </div>
+
+      <div class="recommendations">
+        <h2>Playlist</h2>
+        <div id="song-list"></div>
+      </div>
+
+      <div class="search-area">
+        <input id="song-search" type="search"
+               placeholder="search for a song...">
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">for my dear hoon 𖹭</footer>
+
+  <script src="music.js"></script>
+</body>
+</html>
