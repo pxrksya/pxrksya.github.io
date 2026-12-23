@@ -367,3 +367,26 @@ body {
 #song-list button.selected:hover {
   background: #637F96;
 }
+
+
+/* Minimal playing indicator */
+
+#song-list button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+#song-list button::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+
+#song-list button.selected::before {
+  background: #FFFFFF;
+  box-shadow: 0 0 5px #FFFFFF88;
+}
