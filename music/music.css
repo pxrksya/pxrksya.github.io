@@ -114,15 +114,18 @@ body {
 }
 
 .vinyl-center {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
   position: absolute;
-  width: 55px;
-  height: 55px;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--ice-blue);
-  border: 5px solid #26313B;
+  background-image: url("../assets/sunghoon-cover.webp");
+  background-size: cover;
+  background-position: center;
+  border: 3px solid #A6BFD0;
+  z-index: 2;
 }
 
 .player-controls {
