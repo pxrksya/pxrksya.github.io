@@ -184,3 +184,35 @@ body:has(dialog[open]) { overflow: hidden; }
   }
   .reel button.reel-arrow { width: 32px; height: 32px; font-size: 20px; }
 }
+
+/* Arrows and download in full photo view */
+.viewer { padding-left: 68px; padding-right: 68px; }
+
+.viewer button.viewer-arrow { top: calc(50% - 30px); }
+.viewer button.viewer-arrow.prev { left: 14px; right: auto; }
+.viewer button.viewer-arrow.next { right: 14px; }
+
+.viewer-download {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #71889D;
+  color: #FFFFFF;
+  font-size: 22px;
+  line-height: 40px;
+  text-align: center;
+  text-decoration: none;
+}
+
+@media (max-width: 700px) {
+  .viewer { padding-left: 10px; padding-right: 10px; }
+  .viewer button.viewer-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    opacity: 0.85;
+  }
+}

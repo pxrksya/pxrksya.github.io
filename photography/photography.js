@@ -183,3 +183,49 @@ function moveReel(direction) {
 reel.querySelector(".prev").addEventListener("click", () => moveReel(-1));
 reel.querySelector(".next").addEventListener("click", () => moveReel(1));
 reel.querySelector(".reel-close").addEventListener("click", () => reel.close());
+
+// Arrows, swipe and download in full photo view
+function showNeighbour(direction) {
+  const index = galleryImages.findIndex((img) => img.src === viewerImage.src);
+  const total = galleryImages.length;
+  const next = galleryImages[(index + direction + total) % total];
+  viewerImage.src = next.src;
+  viewerImage.alt = next.alt;
+}
+
+[["prev", "‹", -1, "Previous photo"], ["next", "›", 1, "Next photo"]].forEach(([name, symbol, direction, label]) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "viewer-arrow " + name;
+  button.textContent = symbol;
+  button.setAttribute("aria-label", label);
+  button.addEventListener("click", () => showNeighbour(direction));
+  viewer.appendChild(button);
+});
+
+viewer.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") showNeighbour(-1);
+  if (event.key === "ArrowRight") showNeighbour(1);
+});
+
+let touchStartX = null;
+viewer.addEventListener("touchstart", (event) => {
+  touchStartX = event.touches.length === 1 ? event.touches[0].clientX : null;
+}, { passive: true });
+viewer.addEventListener("touchend", (event) => {
+  if (touchStartX === null) return;
+  const distance = event.changedTouches[0].clientX - touchStartX;
+  if (Math.abs(distance) > 50) showNeighbour(distance < 0 ? 1 : -1);
+});
+
+const downloadLink = document.createElement("a");
+downloadLink.className = "viewer-download";
+downloadLink.textContent = "↓";
+downloadLink.title = "Download";
+downloadLink.setAttribute("aria-label", "Download photo");
+downloadLink.addEventListener("click", () => {
+  downloadLink.href = viewerImage.src;
+  downloadLink.download = viewerImage.src.split("/").pop();
+});
+downloadLink.href = "#";
+viewer.appendChild(downloadLink);
