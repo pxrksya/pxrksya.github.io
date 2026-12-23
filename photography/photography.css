@@ -172,7 +172,6 @@ body:has(dialog[open]) { overflow: hidden; }
   width: calc((100% - 48px) / 4);
   height: clamp(220px, 36vh, 340px);
   object-fit: cover;
-  border: 5px solid #A6B5C2;
   border-radius: 16px;
   scroll-snap-align: center;
   cursor: pointer;
