@@ -128,3 +128,58 @@ viewer.addEventListener("click", (event) => {
 viewer.addEventListener("close", () => {
   document.body.style.overflow = "";
 });
+
+// Horizontal gallery
+// You can change these two pictures:
+const reelBanner = "../assets/header-photo.jpg";
+const reelCircle = "../assets/sunghoon-cover.webp";
+
+const reel = document.createElement("dialog");
+reel.className = "reel";
+reel.innerHTML = `
+  <div class="reel-top">
+    <span>Sunghoon Archive</span>
+    <button type="button" class="reel-close" aria-label="Back to gallery">×</button>
+  </div>
+  <div class="reel-head">
+    <img class="reel-banner" src="${reelBanner}" alt="">
+    <img class="reel-circle" src="${reelCircle}" alt="">
+  </div>
+  <div class="reel-row">
+    <button type="button" class="reel-arrow prev" aria-label="Previous photo">‹</button>
+    <div class="reel-track"></div>
+    <button type="button" class="reel-arrow next" aria-label="Next photo">›</button>
+  </div>`;
+document.body.appendChild(reel);
+
+const track = reel.querySelector(".reel-track");
+const galleryImages = [...gallery.querySelectorAll("img")];
+
+galleryImages.forEach((img) => {
+  const card = img.cloneNode();
+  card.removeAttribute("tabindex");
+  card.addEventListener("click", () => openPhoto(card));
+  track.appendChild(card);
+});
+
+const reelButton = document.createElement("button");
+reelButton.type = "button";
+reelButton.className = "to-reel";
+reelButton.textContent = "horizontal view";
+viewer.appendChild(reelButton);
+
+reelButton.addEventListener("click", () => {
+  const index = galleryImages.findIndex((img) => img.src === viewerImage.src);
+  viewer.close();
+  if (!reel.open) reel.showModal();
+  track.children[index].scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+});
+
+function moveReel(direction) {
+  const step = track.firstElementChild.offsetWidth + 16;
+  track.scrollBy({ left: direction * step, behavior: "smooth" });
+}
+
+reel.querySelector(".prev").addEventListener("click", () => moveReel(-1));
+reel.querySelector(".next").addEventListener("click", () => moveReel(1));
+reel.querySelector(".reel-close").addEventListener("click", () => reel.close());
