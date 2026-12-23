@@ -87,6 +87,7 @@ photos.forEach(([file, width, height], index) => {
   const img = document.createElement("img");
   img.alt = "Sunghoon photo " + (index + 1);
   img.loading = "lazy";
+  img.decoding = "async";
   if (width && height) {
     img.width = width;
     img.height = height;
@@ -155,9 +156,11 @@ document.body.appendChild(reel);
 const track = reel.querySelector(".reel-track");
 const galleryImages = [...gallery.querySelectorAll("img")];
 
+const card = img.cloneNode();
+card.removeAttribute("tabindex");
+card.loading = "lazy";
+card.decoding = "async";
 galleryImages.forEach((img) => {
-  const card = img.cloneNode();
-  card.removeAttribute("tabindex");
   card.addEventListener("click", () => openPhoto(card));
   track.appendChild(card);
 });
