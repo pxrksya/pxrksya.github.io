@@ -216,3 +216,11 @@ body:has(dialog[open]) { overflow: hidden; }
     opacity: 0.85;
   }
 }
+
+/* Black buttons */
+.viewer button,
+.reel button,
+.viewer-download {
+  background: #000000;
+  color: #FFFFFF;
+}
