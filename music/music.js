@@ -17,7 +17,14 @@ const songList = document.getElementById("song-list");
 const searchInput = document.getElementById("song-search");
 
 // Songs will be added here later.
-const songs = [];
+const songs = [
+  {
+    title: "The Nights",
+    artist: "Avicii",
+    note: "",
+    audio: "../assets/the-nights.mp3"
+  }
+];
 
 let currentSongIndex = -1;
 let isPlaying = false;
