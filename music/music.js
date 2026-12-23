@@ -178,7 +178,7 @@ function loadSong(index) {
   audio.src = song.audio;
   songTitle.textContent = song.title;
   songArtist.textContent = song.artist;
-  songNote.textContent = song.note || "a little song shared by sunghoon 𖹭";
+  songNote.textContent = song.note || "songs shared by sunghoon";
 
   progress.value = 0;
   currentTimeDisplay.textContent = "0:00";
