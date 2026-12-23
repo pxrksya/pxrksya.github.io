@@ -289,3 +289,66 @@ body {
     font-size: 11px;
   }
 }
+
+/* Playlist song cards */
+
+.recommendations {
+  min-width: 0;
+}
+
+.recommendations h2 {
+  margin: 0 0 20px;
+  font-size: 23px;
+  letter-spacing: 0.5px;
+}
+
+#song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-height: 310px;
+  overflow-y: auto;
+  padding: 4px 10px 4px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #71889D transparent;
+}
+
+#song-list button {
+  width: 100%;
+  min-height: 62px;
+  margin: 0;
+  padding: 14px 17px;
+  border: 1px solid #ffffff55;
+  border-radius: 13px;
+  background: #DCE9F0;
+  color: #354653;
+  text-align: left;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  transition: background 0.25s ease,
+              transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+#song-list button:hover {
+  background: #FFFFFF;
+  transform: translateX(4px);
+  box-shadow: 0 5px 14px #40576A22;
+}
+
+#song-list button:focus-visible {
+  outline: 2px solid #40576A;
+  outline-offset: 3px;
+}
+
+#song-list .empty-message {
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.8;
+}
+
+@media (max-width: 800px) {
+  #song-list {
+    max-height: 260px;
+  }
+}
