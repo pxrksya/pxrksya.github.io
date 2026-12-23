@@ -64,3 +64,16 @@
 }
 
 @keyframes viewer-in { from { opacity: 0; } }
+
+/* Zoom photo on mouse hover */
+@media (hover: hover) {
+  .gallery img {
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .gallery img:hover {
+    transform: scale(1.05);
+    z-index: 1;
+  }
+}
