@@ -352,3 +352,18 @@ body {
     max-height: 260px;
   }
 }
+
+
+/* Selected song */
+
+#song-list button.selected {
+  background: #71889D;
+  color: #FFFFFF;
+  border-color: #71889D;
+  box-shadow: 0 5px 15px #40576A33;
+  transform: translateX(4px);
+}
+
+#song-list button.selected:hover {
+  background: #637F96;
+}
