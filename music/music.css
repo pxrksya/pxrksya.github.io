@@ -1,0 +1,291 @@
+
+:root {
+  --charcoal: #3A3A3A;
+  --ice-blue: #A6BFD0;
+  --blue-dark: #71889D;
+  --blue-mid: #8C9DAD;
+  --white: #FFFFFF;
+  --dark-text: #303B45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--charcoal);
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.topbar {
+  min-height: 66px;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: var(--charcoal);
+}
+
+.site-name,
+.telegram-link,
+.back-home {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.site-name {
+  font-size: 17px;
+}
+
+.telegram-link {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.back-home {
+  font-size: 14px;
+}
+
+.music-page {
+  padding: 45px 5% 70px;
+}
+
+.music-page > h1 {
+  text-align: center;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: normal;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  text-align: center;
+  margin: 0 0 40px;
+  color: #D5DEE5;
+  font-size: 15px;
+}
+
+.music-player {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: center;
+  max-width: 1200px;
+  min-height: 520px;
+  margin: auto;
+  padding: 45px 38px 85px 145px;
+  background: var(--ice-blue);
+  border-radius: 22px;
+  color: var(--dark-text);
+  overflow: visible;
+}
+
+.vinyl-area {
+  position: absolute;
+  left: -115px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  width: 230px;
+}
+
+.vinyl {
+  position: relative;
+  width: 230px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(
+      circle,
+      #171D23 0px,
+      #252D35 2px,
+      #111820 4px,
+      #202830 6px
+    );
+  box-shadow: 0 12px 28px #26313B66;
+  transition: transform 0.3s ease;
+}
+
+.vinyl-center {
+  position: absolute;
+  width: 55px;
+  height: 55px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ice-blue);
+  border: 5px solid #26313B;
+}
+
+.player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.player-controls button {
+  border: 0;
+  background: transparent;
+  color: var(--dark-text);
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.player-controls button:hover {
+  opacity: 0.65;
+}
+
+#play {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--blue-dark);
+  color: white;
+}
+
+#shuffle.active,
+#repeat.active {
+  color: white;
+  background: var(--blue-dark);
+  border-radius: 50%;
+}
+
+.song-info {
+  text-align: center;
+  padding: 15px;
+}
+
+.eyebrow {
+  font: 11px Arial, sans-serif;
+  letter-spacing: 2px;
+}
+
+.song-info h2 {
+  font-size: 26px;
+  margin: 12px 0 5px;
+}
+
+#song-artist {
+  margin: 0;
+  font-size: 14px;
+}
+
+.note {
+  margin-top: 42px;
+}
+
+.note h3 {
+  font-size: 17px;
+  font-weight: normal;
+}
+
+.note p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.recommendations h2 {
+  font-size: 21px;
+  font-weight: normal;
+}
+
+#song-list {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+#song-list button {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  padding: 13px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #E2EDF3;
+  color: var(--dark-text);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+#song-list button:hover {
+  background: white;
+}
+
+.search-area {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 14px 25px;
+  background: var(--blue-dark);
+  border-radius: 0 0 22px 22px;
+}
+
+#song-search {
+  display: block;
+  width: 100%;
+  padding: 13px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+  outline: none;
+}
+
+.footer {
+  padding: 28px;
+  text-align: center;
+  color: #D5DEE5;
+}
+
+@media (max-width: 800px) {
+  .music-page {
+    padding: 30px 5% 50px;
+  }
+
+  .music-player {
+    grid-template-columns: 1fr;
+    padding: 180px 22px 85px;
+    gap: 25px;
+  }
+
+  .vinyl-area {
+    top: -75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 160px;
+    gap: 12px;
+  }
+
+  .vinyl {
+    width: 150px;
+  }
+
+  .vinyl-center {
+    width: 40px;
+    height: 40px;
+  }
+
+  .song-info {
+    padding-top: 10px;
+  }
+
+  .recommendations {
+    width: 100%;
+  }
+
+  .telegram-link {
+    font-size: 11px;
+  }
+}
