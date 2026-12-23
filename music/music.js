@@ -19,11 +19,23 @@ const searchInput = document.getElementById("song-search");
 // Songs will be added here later.
 const songs = [
   {
+  title: "drowning",
+  artist: "Woodz",
+  note: "",
+  audio: "../assets/drowning.mp3"
+ },
+  {
+  title: "you,clouds,rain",
+  artist: "Heize",
+  note: "",
+  audio: "../assets/you,clouds,rain.mp3"
+ },
+  {
     title: "The Nights",
     artist: "Avicii",
     note: "",
     audio: "../assets/the-nights.mp3"
-  }
+ } 
 ];
 
 let currentSongIndex = -1;
