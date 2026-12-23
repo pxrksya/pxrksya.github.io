@@ -143,6 +143,8 @@ function renderPlaylist(filter = "") {
     button.type = "button";
 
     button.textContent = `${song.title} — ${song.artist}`;
+    button.classList.toggle("selected", song.originalIndex === currentSongIndex);
+    button.setAttribute("aria-current", song.originalIndex === currentSongIndex ? "true" : "false");
 
     button.addEventListener("click", () => {
       loadSong(song.originalIndex);
