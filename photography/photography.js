@@ -131,7 +131,7 @@ viewer.addEventListener("close", () => {
 
 // Horizontal gallery
 // You can change these two pictures:
-const reelBanner = "../assets/header-photo.jpg";
+const reelBanner = "5866254976890376333.jpg";
 const reelCircle = "5866254976890376324.jpg";
 
 const reel = document.createElement("dialog");
