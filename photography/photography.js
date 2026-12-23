@@ -94,3 +94,37 @@ photos.forEach(([file, width, height], index) => {
   img.src = file;
   gallery.appendChild(img);
 });
+
+// Full photo view
+const viewer = document.createElement("dialog");
+viewer.className = "viewer";
+viewer.innerHTML = '<button type="button" aria-label="Close">×</button><img alt="">';
+document.body.appendChild(viewer);
+
+const viewerImage = viewer.querySelector("img");
+
+function openPhoto(img) {
+  viewerImage.src = img.src;
+  viewerImage.alt = img.alt;
+  viewer.showModal();
+  document.body.style.overflow = "hidden";
+}
+
+gallery.querySelectorAll("img").forEach((img) => {
+  img.tabIndex = 0;
+  img.addEventListener("click", () => openPhoto(img));
+  img.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") openPhoto(img);
+  });
+});
+
+viewer.querySelector("button").addEventListener("click", () => viewer.close());
+
+// Tapping the dark area also closes the photo
+viewer.addEventListener("click", (event) => {
+  if (event.target === viewer) viewer.close();
+});
+
+viewer.addEventListener("close", () => {
+  document.body.style.overflow = "";
+});

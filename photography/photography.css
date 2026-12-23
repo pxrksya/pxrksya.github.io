@@ -21,3 +21,46 @@
   .gallery { columns: 2; column-gap: 9px; }
   .gallery img { margin-bottom: 9px; border-radius: 11px; }
 }
+
+.gallery img { cursor: pointer; }
+
+.viewer {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 60px 16px 24px;
+  border: 0;
+  background: #3A3A3A;
+}
+
+.viewer[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: viewer-in .25s ease;
+}
+
+.viewer img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+}
+
+.viewer button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: #71889D;
+  color: #FFFFFF;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+@keyframes viewer-in { from { opacity: 0; } }
