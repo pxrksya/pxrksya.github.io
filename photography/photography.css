@@ -147,7 +147,6 @@ body:has(dialog[open]) { overflow: hidden; }
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
-  border: 10px solid #8C9DAD;
   transform: translateY(-50%);
 }
 
