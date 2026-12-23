@@ -134,14 +134,14 @@ body:has(dialog[open]) { overflow: hidden; }
   display: block;
   width: calc(100% - 60px);
   height: clamp(160px, 34vh, 300px);
-  margin-left: 60px;
+  margin-right: 60px;
   object-fit: cover;
   border-radius: 22px;
 }
 
 .reel-circle {
   position: absolute;
-  left: 0;
+  right: 0;
   top: 50%;
   width: clamp(110px, 18vw, 180px);
   aspect-ratio: 1;
