@@ -232,3 +232,23 @@ body {
     height: 14px;
   }
 }
+
+/* Channel avatar next to Telegram ID */
+.channel-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.channel-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.channel-text small {
+  font-size: 11px;
+  opacity: 0.85;
+}
