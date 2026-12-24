@@ -393,3 +393,20 @@ body {
   background: #FFFFFF;
   box-shadow: 0 0 5px #FFFFFF88;
 }
+
+/* Mobile fix: vinyl and buttons */
+@media (max-width: 800px) {
+  .music-player {
+    padding-top: 30px;
+  }
+
+  .vinyl-area {
+    position: static;
+    transform: none;
+    width: 100%;
+  }
+
+  .player-controls button {
+    white-space: nowrap;
+  }
+}
