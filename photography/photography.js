@@ -156,11 +156,9 @@ document.body.appendChild(reel);
 const track = reel.querySelector(".reel-track");
 const galleryImages = [...gallery.querySelectorAll("img")];
 
-const card = img.cloneNode();
-card.removeAttribute("tabindex");
-card.loading = "lazy";
-card.decoding = "async";
 galleryImages.forEach((img) => {
+  const card = img.cloneNode();
+  card.removeAttribute("tabindex");
   card.addEventListener("click", () => openPhoto(card));
   track.appendChild(card);
 });
