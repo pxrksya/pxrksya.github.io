@@ -136,20 +136,15 @@ body {
   justify-content: center;
   overflow: hidden;
   border-radius: 12px;
-  color: #fff;
+  color: white;
   text-align: center;
   text-decoration: none;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(.85rem, 1.45vw, 1.02rem);
   line-height: 1.4;
-
-  background-image:
-    linear-gradient(rgba(0, 0, 0, .38), rgba(0, 0, 0, .38)),
-    url("assets/music_menu.jpg");
-
+  background-color: var(--blue-dark);
   background-size: cover;
   background-position: center;
-
   transition: transform .35s ease, box-shadow .35s ease;
 }
 
