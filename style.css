@@ -128,24 +128,37 @@ body {
 }
 
 .menu-tile {
+  position: relative;
   aspect-ratio: 1 / 1;
   padding: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
   border-radius: 12px;
   color: #fff;
   text-align: center;
   text-decoration: none;
+  font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(.85rem, 1.45vw, 1.02rem);
   line-height: 1.4;
-  background: var(--blue-dark);
-  transition: transform .28s ease, box-shadow .28s ease;
-  will-change: transform;
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .38), rgba(0, 0, 0, .38)),
+    url("assets/music_menu.jpg");
+
+  background-size: cover;
+  background-position: center;
+
+  transition: transform .35s ease, box-shadow .35s ease;
 }
 
-.menu-tile:nth-child(3n + 2) { background: var(--blue-mid); }
-.menu-tile:nth-child(3n) { background: var(--blue-light); }
+.menu-tile:hover,
+.menu-tile:focus-visible {
+  transform: scale(1.035);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .2);
+  outline: none;
+}
 
 .menu-tile:hover,
 .menu-tile:focus-visible {
