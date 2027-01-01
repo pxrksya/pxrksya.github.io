@@ -130,22 +130,53 @@ body {
 .menu-tile {
   position: relative;
   aspect-ratio: 1 / 1;
-  padding: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   border-radius: 12px;
-  color: white;
-  text-align: center;
+  padding: 14px;
   text-decoration: none;
+  text-align: center;
+  color: #fff;
+
+  background-color: var(--blue-dark);
+  background-image: var(--menu-image);
+  background-size: cover;
+  background-position: center;
+
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+
+/* dark overlay */
+.menu-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .48);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+/* menu title */
+.menu-tile span {
+  position: relative;
+  z-index: 1;
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(.85rem, 1.45vw, 1.02rem);
   line-height: 1.4;
-  background-color: var(--blue-dark);
-  background-size: cover;
-  background-position: center;
-  transition: transform .35s ease, box-shadow .35s ease;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.menu-tile:hover::before,
+.menu-tile:focus-visible::before {
+  opacity: 1;
+}
+
+.menu-tile:hover span,
+.menu-tile:focus-visible span {
+  opacity: 1;
 }
 
 .menu-tile:hover,
