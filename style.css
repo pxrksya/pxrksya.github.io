@@ -186,13 +186,6 @@ body {
   outline: none;
 }
 
-.menu-tile:hover,
-.menu-tile:focus-visible {
-  transform: scale(1.035);
-  box-shadow: 0 8px 22px rgba(0, 0, 0, .13);
-  outline: none;
-}
-
 .footer {
   padding: 64px 20px 30px;
   color: var(--ivory);
